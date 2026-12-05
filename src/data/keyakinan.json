@@ -1,0 +1,67 @@
+{
+  "faktor": [
+    {
+      "id": "awan",
+      "nama": "Tutupan awan",
+      "tinggi": "Citra optik tersedia atau terisi Sentinel-1",
+      "rendah": "Data vegetasi hasil interpolasi panjang",
+      "sebagian": "Sebagian citra optik terisi Sentinel-1"
+    },
+    {
+      "id": "komoditas",
+      "nama": "Peta komoditas",
+      "tinggi": "Terklasifikasi dari citra dan tervalidasi",
+      "rendah": "Hanya data agregat kecamatan",
+      "sebagian": "Sebagian terklasifikasi, belum tervalidasi"
+    },
+    {
+      "id": "indikator",
+      "nama": "Kesesuaian indikator",
+      "tinggi": "Indikator iklim, tanah, dan vegetasi searah",
+      "rendah": "Indikator saling bertentangan",
+      "sebagian": "Sebagian indikator searah"
+    },
+    {
+      "id": "lapangan",
+      "nama": "Data lapangan",
+      "tinggi": "Tersedia laporan terbaru",
+      "rendah": "Tidak ada laporan lapangan",
+      "sebagian": "Laporan lapangan masih sedikit"
+    },
+    {
+      "id": "model",
+      "nama": "Ketidakpastian model",
+      "tinggi": "Rentang estimasi Tr sempit",
+      "rendah": "Rentang estimasi Tr lebar",
+      "sebagian": "Rentang estimasi Tr sedang"
+    }
+  ],
+  "status": {
+    "A": {
+      "awan": "baik",
+      "komoditas": "baik",
+      "indikator": "baik",
+      "lapangan": "baik",
+      "model": "baik"
+    },
+    "B": {
+      "awan": "baik",
+      "komoditas": "kurang",
+      "indikator": "baik",
+      "lapangan": "sebagian",
+      "model": "sebagian"
+    },
+    "C": {
+      "awan": "baik",
+      "komoditas": "baik",
+      "indikator": "baik",
+      "lapangan": "baik",
+      "model": "sebagian"
+    }
+  },
+  "catatan": {
+    "A": "Sawah irigasi teknis terpetakan baik dan pasokan air stabil.",
+    "B": "Peta jagung lahan kering belum rinci (hanya agregat kecamatan) sehingga keyakinan turun menjadi sedang. Laporan lapangan diminta untuk memverifikasi.",
+    "C": "Data lengkap; rentang estimasi waktu rambat sawah tadah hujan masih cukup lebar."
+  }
+}
