@@ -1,0 +1,7 @@
+[
+  { "id": "dasar", "nama": "Kondisi dasar (Kec. C)", "H": 0.60, "A": 0.60, "L": 0.80, "Tr": 30, "D": 30, "Tk1": 45, "Tk2": 65, "keyakinan": "Tinggi" },
+  { "id": "normal", "nama": "Musim normal", "H": 0.30, "A": 0.60, "L": 0.80, "Tr": 55, "D": 20, "Tk1": 45, "Tk2": 65, "keyakinan": "Tinggi" },
+  { "id": "elnino", "nama": "El Niño kuat", "H": 0.85, "A": 0.60, "L": 0.80, "Tr": 20, "D": 50, "Tk1": 45, "Tk2": 65, "keyakinan": "Tinggi" },
+  { "id": "pompa", "nama": "Pompa/irigasi terganggu", "H": 0.60, "A": 0.85, "L": 0.80, "Tr": 30, "D": 30, "Tk1": 45, "Tk2": 65, "keyakinan": "Tinggi" },
+  { "id": "awan", "nama": "Tutupan awan tinggi", "H": 0.60, "A": 0.60, "L": 0.80, "Tr": 30, "D": 30, "Tk1": 45, "Tk2": 65, "keyakinan": "Rendah" }
+]
