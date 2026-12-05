@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { DemoTour } from "./components/DemoTour";
 import { Layout } from "./components/Layout";
 import { StoreProvider } from "./state/store";
 import Beranda from "./pages/Beranda";
@@ -14,7 +15,11 @@ const Dev = lazy(() => import("./pages/Dev"));
 
 function GulirKeAtas() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    // Badan blok: di Chrome terbaru scrollTo() mengembalikan Promise, yang tidak boleh
+    // dikembalikan dari efek karena React akan menganggapnya sebagai fungsi cleanup.
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return null;
 }
 
@@ -37,6 +42,7 @@ export default function App() {
             </Routes>
           </Suspense>
         </Layout>
+        <DemoTour />
       </BrowserRouter>
     </StoreProvider>
   );

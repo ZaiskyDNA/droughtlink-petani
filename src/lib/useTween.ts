@@ -34,6 +34,11 @@ export function useTween<T extends Record<string, number>>(target: T, durasi = 3
       setNilai(baru as T);
       if (p < 1) id = requestAnimationFrame(langkah);
     };
+    // Tab di latar belakang tidak menjalankan requestAnimationFrame: langsung ke nilai akhir.
+    if (document.hidden) {
+      const t = setTimeout(() => langkah(mulai + dur + 1), 0);
+      return () => clearTimeout(t);
+    }
     id = requestAnimationFrame(langkah);
     return () => cancelAnimationFrame(id);
   }, [kunci, durasi]);
