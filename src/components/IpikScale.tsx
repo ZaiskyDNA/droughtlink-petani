@@ -20,7 +20,7 @@ function Penanda({ p, x }: { p: PenandaSkala; x: (n: number) => number }) {
   if (p.tipis) {
     return (
       <g>
-        <line x1={px} x2={px} y1={22} y2={62} stroke="#000" strokeWidth={1.5} strokeDasharray="3 2" />
+        <path d={`M${px} 56 l5 7 h-10 Z`} fill="#5A6573" />
         <text x={px} y={78} textAnchor="middle" fontSize={10.5} fill="#5A6573">
           {p.label} {desimal(p.nilai)}
         </text>
