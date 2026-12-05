@@ -11,7 +11,7 @@ import {
   type Input,
 } from "./droughtlink";
 import { KECAMATAN, SKENARIO } from "./data";
-import { desimal, ribuan, teksJwb } from "./format";
+import { desimal, desimalBebas, ribuan, teksJwb } from "./format";
 
 const sk = (id: string): Input => SKENARIO.find((s) => s.id === id)!;
 
@@ -109,5 +109,7 @@ describe("format Indonesia", () => {
     expect(desimal(0.8)).toBe("0,80");
     expect(ribuan(1240)).toBe("1.240");
     expect(teksJwb(18)).toBe("18 hari");
+    expect(desimalBebas(0.3)).toBe("0,30");
+    expect(desimalBebas(0.225)).toBe("0,225");
   });
 });
