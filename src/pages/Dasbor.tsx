@@ -13,9 +13,17 @@ import { useStore } from "../state/store";
 
 type Opsi<T extends string> = { nilai: T | "Semua"; label: string }[];
 
-const KOMODITAS: Opsi<string> = ["Semua", "Padi", "Jagung", "Kedelai"].map((n) => ({ nilai: n, label: n }));
-const TIPOLOGI: Opsi<string> = ["Semua", "Irigasi teknis", "Tadah hujan", "Lahan kering"].map((n) => ({ nilai: n, label: n }));
-const KEYAKINAN: Opsi<Keyakinan> = (["Semua", "Tinggi", "Sedang", "Rendah"] as const).map((n) => ({ nilai: n, label: n }));
+const KOMODITAS: Opsi<string> = ["Semua", "Padi", "Jagung", "Kedelai"].map((n) => ({
+  nilai: n,
+  label: n,
+}));
+const TIPOLOGI: Opsi<string> = ["Semua", "Irigasi teknis", "Tadah hujan", "Lahan kering"].map(
+  (n) => ({ nilai: n, label: n }),
+);
+const KEYAKINAN: Opsi<Keyakinan> = (["Semua", "Tinggi", "Sedang", "Rendah"] as const).map((n) => ({
+  nilai: n,
+  label: n,
+}));
 
 function Pilih({
   label,
@@ -78,7 +86,9 @@ export default function Dasbor() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-[2rem] font-bold leading-tight lg:text-[2.25rem]">Ringkasan Prioritas</h1>
+            <h1 className="text-[2rem] font-bold leading-tight lg:text-[2.25rem]">
+              Ringkasan Prioritas
+            </h1>
             <Ilustratif />
           </div>
           <p className="mt-1 text-lg font-medium italic text-biru">
@@ -92,7 +102,10 @@ export default function Dasbor() {
           </span>
           <label className="flex flex-col text-xs font-medium text-redup">
             Wilayah
-            <select className="mt-1 rounded-kartu border border-garis bg-putih px-2 py-2 text-sm text-hitam" defaultValue="citarum">
+            <select
+              className="mt-1 rounded-kartu border border-garis bg-putih px-2 py-2 text-sm text-hitam"
+              defaultValue="citarum"
+            >
               <option value="citarum">Wilayah Hilir DAS Citarum</option>
               <option value="dompu" disabled title="Uji transfer pada Fase 6 peta jalan">
                 Kabupaten Dompu (uji transfer, Fase 6)
@@ -107,22 +120,44 @@ export default function Dasbor() {
           judul="Wilayah prioritas kritis"
           nilai={langkah1 ? "?" : kritis.length}
           satuan="kecamatan"
-          keterangan={langkah1 ? "menunggu analisis fase tanaman" : `P1 Kritis: ${kritis.map((h) => h.k.nama.replace("Kecamatan", "Kec.")).join(", ")}`}
+          keterangan={
+            langkah1
+              ? "menunggu analisis fase tanaman"
+              : `P1 Kritis: ${kritis.map((h) => h.k.nama.replace("Kecamatan", "Kec.")).join(", ")}`
+          }
         />
         <KpiCard
           demoId="kpi-jwb"
           judul="Jendela waktu terpendek"
           nilai={langkah1 ? "?" : (terpendek?.r.JWB ?? "–")}
           satuan="hari tersisa"
-          keterangan={langkah1 ? "menunggu analisis fase tanaman" : `${terpendek?.k.nama} (${terpendek?.k.komoditas.toLowerCase()})`}
+          keterangan={
+            langkah1
+              ? "menunggu analisis fase tanaman"
+              : `${terpendek?.k.nama} (${terpendek?.k.komoditas.toLowerCase()})`
+          }
           sorot={langkah2}
         />
-        <KpiCard judul="Luas tanam terancam" nilai={ribuan(KPI.luasTerancam)} satuan="hektare" keterangan="nilai ilustratif" />
-        <KpiCard judul="Laporan lapangan minggu ini" nilai={laporan} satuan="laporan" keterangan="dari pemuda desa" />
+        <KpiCard
+          judul="Luas tanam terancam"
+          nilai={ribuan(KPI.luasTerancam)}
+          satuan="hektare"
+          keterangan="nilai ilustratif"
+        />
+        <KpiCard
+          judul="Laporan lapangan minggu ini"
+          nilai={laporan}
+          satuan="laporan"
+          keterangan="dari pemuda desa"
+        />
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
-        <section data-demo="peta" aria-labelledby="judul-peta" className="min-w-0 rounded-kartu border border-garis p-4 lg:col-span-3">
+        <section
+          data-demo="peta"
+          aria-labelledby="judul-peta"
+          className="min-w-0 rounded-kartu border border-garis p-4 lg:col-span-3"
+        >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 id="judul-peta" className="text-lg font-semibold">
               Peta IPIK <span className="font-normal text-redup">(agregat kabupaten)</span>
@@ -136,12 +171,16 @@ export default function Dasbor() {
             onPilih={(id) => navigate(`/kecamatan/${id}`)}
           />
           <p className="mt-2 text-xs text-redup">
-            Batas administrasi: GADM versi lama, hanya untuk ilustrasi lokasi. Penanda A, B, dan C adalah lokasi ilustratif,
-            bukan kecamatan sungguhan. Klik penanda untuk membuka detail.
+            Batas administrasi: GADM versi lama, hanya untuk ilustrasi lokasi. Penanda A, B, dan C
+            adalah lokasi ilustratif, bukan kecamatan sungguhan. Klik penanda untuk membuka detail.
           </p>
         </section>
 
-        <section data-demo="daftar" aria-labelledby="judul-daftar" className="min-w-0 rounded-kartu border border-garis p-4 lg:col-span-2">
+        <section
+          data-demo="daftar"
+          aria-labelledby="judul-daftar"
+          className="min-w-0 rounded-kartu border border-garis p-4 lg:col-span-2"
+        >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 id="judul-daftar" className="text-lg font-semibold">
               Daftar prioritas
@@ -163,13 +202,20 @@ export default function Dasbor() {
           {langkah1 ? (
             <div className="rounded-kartu border border-dashed border-garis p-6 text-center text-sm text-redup">
               <p className="font-medium text-navy">Ketiga kecamatan: defisit hujan H = 0,60</p>
-              <p className="mt-1">Daftar prioritas muncul setelah fase tanaman dan waktu rambat dihitung.</p>
+              <p className="mt-1">
+                Daftar prioritas muncul setelah fase tanaman dan waktu rambat dihitung.
+              </p>
             </div>
           ) : (
-            <PriorityList key={langkah2 ? "demo" : "biasa"} kecamatan={tersaring} animasi={langkah2} />
+            <PriorityList
+              key={langkah2 ? "demo" : "biasa"}
+              kecamatan={tersaring}
+              animasi={langkah2}
+            />
           )}
           <p className="mt-3 text-xs text-redup">
-            Urutan dari IPIK tertinggi. Filter hanya menyaring daftar dan penanda, tanpa mengubah nilai.
+            Urutan dari IPIK tertinggi. Filter hanya menyaring daftar dan penanda, tanpa mengubah
+            nilai.
           </p>
         </section>
       </div>

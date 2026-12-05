@@ -49,10 +49,23 @@ export function IpikScale({ penanda }: { penanda: PenandaSkala[] }) {
   const ringkas = penanda.map((p) => `${p.label} ${desimal(p.nilai)}`).join(", ");
   return (
     <div ref={ref} className="w-full min-w-0">
-      <svg width="100%" height={86} viewBox={`0 0 ${lebar} 86`} role="img" aria-label={`Skala IPIK 0 sampai 1: ${ringkas}`} className="block overflow-visible">
+      <svg
+        width="100%"
+        height={86}
+        viewBox={`0 0 ${lebar} 86`}
+        role="img"
+        aria-label={`Skala IPIK 0 sampai 1: ${ringkas}`}
+        className="block overflow-visible"
+      >
         {PITA_KELAS.map((p) => (
           <g key={p.kelas}>
-            <rect x={x(p.dari)} y={28} width={x(p.sampai) - x(p.dari)} height={26} fill={WARNA_KELAS[p.kelas].isi} />
+            <rect
+              x={x(p.dari)}
+              y={28}
+              width={x(p.sampai) - x(p.dari)}
+              height={26}
+              fill={WARNA_KELAS[p.kelas].isi}
+            />
             <text
               x={(x(p.dari) + x(p.sampai)) / 2}
               y={45}
@@ -66,7 +79,15 @@ export function IpikScale({ penanda }: { penanda: PenandaSkala[] }) {
           </g>
         ))}
         {[0, 0.25, 0.5, 0.75, 1].map((t) => (
-          <text key={t} x={x(t)} y={66} textAnchor="middle" fontSize={10.5} fill="#5A6573" className="angka">
+          <text
+            key={t}
+            x={x(t)}
+            y={66}
+            textAnchor="middle"
+            fontSize={10.5}
+            fill="#5A6573"
+            className="angka"
+          >
             {t === 0 ? "0" : t === 1 ? "1" : desimal(t)}
           </text>
         ))}

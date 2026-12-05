@@ -27,7 +27,13 @@ export function KeyakinanBadge({ keyakinan }: { keyakinan: Keyakinan }) {
 export function IkonPeringatan({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
-      <path d="M8 1.5 15 14H1L8 1.5Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path
+        d="M8 1.5 15 14H1L8 1.5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
       <path d="M8 6v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <circle cx="8" cy="12" r="0.9" fill="currentColor" />
     </svg>

@@ -101,12 +101,22 @@ export function JwbTimeline({
           {faseKritisLabel ? ` (${faseKritisLabel})` : ""}
         </li>
         <li className="flex items-center gap-1.5">
-          <span className="inline-block h-3 w-5 rounded-sm border-[3px] border-langit" aria-hidden="true" />
+          <span
+            className="inline-block h-3 w-5 rounded-sm border-[3px] border-langit"
+            aria-hidden="true"
+          />
           Tumpang tindih
         </li>
       </ul>
       <div ref={ref} className="w-full min-w-0">
-        <svg width="100%" height={TINGGI} viewBox={`0 0 ${lebar} ${TINGGI}`} role="img" aria-label={ringkas} className="block overflow-visible">
+        <svg
+          width="100%"
+          height={TINGGI}
+          viewBox={`0 0 ${lebar} ${TINGGI}`}
+          role="img"
+          aria-label={ringkas}
+          className="block overflow-visible"
+        >
           {/* garis putus-putus Tr, Tk1, Tk2 */}
           {[v.Tr, v.Tk1, v.Tk2].map((t, i) => (
             <line
@@ -122,14 +132,42 @@ export function JwbTimeline({
           ))}
 
           {/* batang tekanan air */}
-          <rect x={xTr} y={Y.bar1} width={Math.max(0, x(v.Tr + v.D) - xTr)} height={Y.barT} rx={3} fill="#B9D3EA" />
-          <text x={(xTr + x(v.Tr + v.D)) / 2} y={Y.bar1 + 17} textAnchor="middle" fontSize={11} fill="#1B365D" fontWeight={500}>
+          <rect
+            x={xTr}
+            y={Y.bar1}
+            width={Math.max(0, x(v.Tr + v.D) - xTr)}
+            height={Y.barT}
+            rx={3}
+            fill="#B9D3EA"
+          />
+          <text
+            x={(xTr + x(v.Tr + v.D)) / 2}
+            y={Y.bar1 + 17}
+            textAnchor="middle"
+            fontSize={11}
+            fill="#1B365D"
+            fontWeight={500}
+          >
             {teksBar(v.Tr, v.Tr + v.D)}
           </text>
 
           {/* batang fase kritis */}
-          <rect x={x(v.Tk1)} y={Y.bar2} width={Math.max(0, x(v.Tk2) - x(v.Tk1))} height={Y.barT} rx={3} fill="#1B365D" />
-          <text x={(x(v.Tk1) + x(v.Tk2)) / 2} y={Y.bar2 + 17} textAnchor="middle" fontSize={11} fill="#FFFFFF" fontWeight={500}>
+          <rect
+            x={x(v.Tk1)}
+            y={Y.bar2}
+            width={Math.max(0, x(v.Tk2) - x(v.Tk1))}
+            height={Y.barT}
+            rx={3}
+            fill="#1B365D"
+          />
+          <text
+            x={(x(v.Tk1) + x(v.Tk2)) / 2}
+            y={Y.bar2 + 17}
+            textAnchor="middle"
+            fontSize={11}
+            fill="#FFFFFF"
+            fontWeight={500}
+          >
             {teksBar(v.Tk1, v.Tk2)}
           </text>
 
@@ -167,8 +205,19 @@ export function JwbTimeline({
 
           {/* panah JWB */}
           {J !== null && xTr - x0 > 4 && (
-            <g key={animasiKey} className={animasiKey !== undefined ? "panah-tumbuh" : undefined} style={{ transformOrigin: `${x0}px ${Y.panah}px` }}>
-              <line x1={x0 + 2} x2={xTr - 2} y1={Y.panah} y2={Y.panah} stroke="#60C1E5" strokeWidth={3} />
+            <g
+              key={animasiKey}
+              className={animasiKey !== undefined ? "panah-tumbuh" : undefined}
+              style={{ transformOrigin: `${x0}px ${Y.panah}px` }}
+            >
+              <line
+                x1={x0 + 2}
+                x2={xTr - 2}
+                y1={Y.panah}
+                y2={Y.panah}
+                stroke="#60C1E5"
+                strokeWidth={3}
+              />
               <path d={`M${x0 + 2} ${Y.panah} l8 -5 v10 Z`} fill="#60C1E5" />
               <path d={`M${xTr - 2} ${Y.panah} l-8 -5 v10 Z`} fill="#60C1E5" />
               <text
@@ -186,17 +235,38 @@ export function JwbTimeline({
 
           {/* label garis putus-putus */}
           {lbl.map((l) => (
-            <text key={l.teks.split(" ")[0]} x={l.x} y={Y.labelBawah} textAnchor="middle" fontSize={10.5} fill="#5A6573">
+            <text
+              key={l.teks.split(" ")[0]}
+              x={l.x}
+              y={Y.labelBawah}
+              textAnchor="middle"
+              fontSize={10.5}
+              fill="#5A6573"
+            >
               {l.teks}
             </text>
           ))}
 
           {/* sumbu */}
-          <line x1={KIRI} x2={lebar - KANAN} y1={Y.sumbu} y2={Y.sumbu} stroke="#C9D6E2" strokeWidth={1.5} />
+          <line
+            x1={KIRI}
+            x2={lebar - KANAN}
+            y1={Y.sumbu}
+            y2={Y.sumbu}
+            stroke="#C9D6E2"
+            strokeWidth={1.5}
+          />
           {ticks.map((t) => (
             <g key={t}>
               <line x1={x(t)} x2={x(t)} y1={Y.sumbu} y2={Y.sumbu + 5} stroke="#C9D6E2" />
-              <text x={x(t)} y={Y.tick} textAnchor="middle" fontSize={11} fill="#5A6573" className="angka">
+              <text
+                x={x(t)}
+                y={Y.tick}
+                textAnchor="middle"
+                fontSize={11}
+                fill="#5A6573"
+                className="angka"
+              >
                 {t}
               </text>
             </g>

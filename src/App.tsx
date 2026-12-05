@@ -4,14 +4,14 @@ import { DemoTour } from "./components/DemoTour";
 import { Layout } from "./components/Layout";
 import { StoreProvider } from "./state/store";
 import Beranda from "./pages/Beranda";
-import Dasbor from "./pages/Dasbor";
-import DetailKecamatan from "./pages/DetailKecamatan";
-import Simulator from "./pages/Simulator";
-import Petani from "./pages/Petani";
 import TidakDitemukan from "./pages/TidakDitemukan";
 
+// Halaman selain Beranda dimuat terpisah agar muatan awal ringan.
+const Dasbor = lazy(() => import("./pages/Dasbor"));
+const DetailKecamatan = lazy(() => import("./pages/DetailKecamatan"));
+const Simulator = lazy(() => import("./pages/Simulator"));
+const Petani = lazy(() => import("./pages/Petani"));
 const Metode = lazy(() => import("./pages/Metode"));
-const Dev = lazy(() => import("./pages/Dev"));
 
 function GulirKeAtas() {
   const { pathname } = useLocation();
@@ -37,7 +37,6 @@ export default function App() {
               <Route path="/simulator" element={<Simulator />} />
               <Route path="/petani" element={<Petani />} />
               <Route path="/metode" element={<Metode />} />
-              <Route path="/dev" element={<Dev />} />
               <Route path="*" element={<TidakDitemukan />} />
             </Routes>
           </Suspense>

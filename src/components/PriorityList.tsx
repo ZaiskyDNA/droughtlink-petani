@@ -40,12 +40,24 @@ export function PriorityList({
         <caption className="sr-only">Daftar prioritas intervensi, urut dari IPIK tertinggi</caption>
         <thead>
           <tr className="border-b border-garis text-xs uppercase tracking-wide text-redup">
-            <th scope="col" className="py-2 pr-2 font-medium">#</th>
-            <th scope="col" className="py-2 pr-2 font-medium">Lokasi</th>
-            <th scope="col" className="py-2 pr-2 font-medium">JWB</th>
-            <th scope="col" className="py-2 pr-2 font-medium">IPIK</th>
-            <th scope="col" className="py-2 pr-2 font-medium">Kelas</th>
-            <th scope="col" className="py-2 font-medium"><span className="sr-only">Aksi</span></th>
+            <th scope="col" className="py-2 pr-2 font-medium">
+              #
+            </th>
+            <th scope="col" className="py-2 pr-2 font-medium">
+              Lokasi
+            </th>
+            <th scope="col" className="py-2 pr-2 font-medium">
+              JWB
+            </th>
+            <th scope="col" className="py-2 pr-2 font-medium">
+              IPIK
+            </th>
+            <th scope="col" className="py-2 pr-2 font-medium">
+              Kelas
+            </th>
+            <th scope="col" className="py-2 font-medium">
+              <span className="sr-only">Aksi</span>
+            </th>
           </tr>
         </thead>
         <tbody>

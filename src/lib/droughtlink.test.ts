@@ -69,10 +69,12 @@ describe("rincian kontribusi", () => {
     const c = kontribusi(input);
     for (const [k, v] of Object.entries(exp)) expect(c[k as keyof typeof c]).toBeCloseTo(v, 10);
   };
-  it("Kecamatan B", () => cek(KECAMATAN.B, { H: 0.12, O: 0.3, A: 0.18, U: 0.14, L: 0.06, total: 0.8 }));
+  it("Kecamatan B", () =>
+    cek(KECAMATAN.B, { H: 0.12, O: 0.3, A: 0.18, U: 0.14, L: 0.06, total: 0.8 }));
   it("Kecamatan C", () =>
     cek(KECAMATAN.C, { H: 0.12, O: 0.225, A: 0.12, U: 0.1, L: 0.08, total: 0.645 }));
-  it("Kecamatan A", () => cek(KECAMATAN.A, { H: 0.12, O: 0, A: 0.02, U: 0.03, L: 0.05, total: 0.22 }));
+  it("Kecamatan A", () =>
+    cek(KECAMATAN.A, { H: 0.12, O: 0, A: 0.02, U: 0.03, L: 0.05, total: 0.22 }));
 });
 
 describe("matriks aksi", () => {

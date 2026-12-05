@@ -43,7 +43,9 @@ export function ContributionBars({ input }: { input: Input }) {
         <span className="text-redup">
           Jumlah (IPIK){" "}
           {Math.abs(c.total - Math.round(c.total * 100) / 100) > 1e-9 && (
-            <span className="text-xs">dibulatkan {desimal(Math.round((c.total + 1e-9) * 100) / 100)}</span>
+            <span className="text-xs">
+              dibulatkan {desimal(Math.round((c.total + 1e-9) * 100) / 100)}
+            </span>
           )}
         </span>
         <span className="angka text-lg font-bold text-navy">{desimalBebas(c.total)}</span>

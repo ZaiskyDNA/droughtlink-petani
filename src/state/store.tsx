@@ -25,8 +25,15 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null);
 
-const dasar = (): Input => {
-  const { H, A, L, Tr, D, Tk1, Tk2, keyakinan } = SKENARIO[0];
+/** Skenario awal simulator; /simulator?skenario=elnino membuka skenario tertentu. */
+function skenarioAwal(): string {
+  if (typeof window === "undefined") return "dasar";
+  const id = new URLSearchParams(window.location.search).get("skenario");
+  return SKENARIO.some((s) => s.id === id) ? (id as string) : "dasar";
+}
+
+const masukan = (id: string): Input => {
+  const { H, A, L, Tr, D, Tk1, Tk2, keyakinan } = SKENARIO.find((s) => s.id === id) ?? SKENARIO[0];
   return { H, A, L, Tr, D, Tk1, Tk2, keyakinan };
 };
 
@@ -35,8 +42,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [perbesar, setPerbesarState] = useState(false);
   const [demo, setDemo] = useState<number | null>(null);
   const [putarOtomatis, setPutarOtomatis] = useState(false);
-  const [simInput, setSimInputState] = useState<Input>(dasar);
-  const [simSkenario, setSimSkenario] = useState<string | null>("dasar");
+  const [simInput, setSimInputState] = useState<Input>(() => masukan(skenarioAwal()));
+  const [simSkenario, setSimSkenario] = useState<string | null>(skenarioAwal);
 
   const setPerbesar = useCallback((b: boolean) => {
     document.documentElement.classList.toggle("perbesar", b);
@@ -49,10 +56,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const pilihSkenario = useCallback((id: string) => {
-    const s = SKENARIO.find((x) => x.id === id);
-    if (!s) return;
-    const { H, A, L, Tr, D, Tk1, Tk2, keyakinan } = s;
-    setSimInputState({ H, A, L, Tr, D, Tk1, Tk2, keyakinan });
+    if (!SKENARIO.some((x) => x.id === id)) return;
+    setSimInputState(masukan(id));
     setSimSkenario(id);
   }, []);
 
@@ -73,7 +78,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setSimInput,
       pilihSkenario,
     }),
-    [laporan, tambahLaporan, perbesar, setPerbesar, demo, putarOtomatis, simInput, simSkenario, setSimInput, pilihSkenario],
+    [
+      laporan,
+      tambahLaporan,
+      perbesar,
+      setPerbesar,
+      demo,
+      putarOtomatis,
+      simInput,
+      simSkenario,
+      setSimInput,
+      pilihSkenario,
+    ],
   );
 
   return <Ctx.Provider value={nilai}>{children}</Ctx.Provider>;

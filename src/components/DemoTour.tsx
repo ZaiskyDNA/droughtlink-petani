@@ -156,7 +156,8 @@ export function DemoTour() {
           sudahGulir = true;
           const r = el.getBoundingClientRect();
           const tersedia = window.innerHeight - tinggiHeader - tinggiBilah - 24;
-          const atas = r.top + window.scrollY - tinggiHeader - 12 - Math.max(0, (tersedia - r.height) / 2);
+          const atas =
+            r.top + window.scrollY - tinggiHeader - 12 - Math.max(0, (tersedia - r.height) / 2);
           window.scrollTo({ top: Math.max(0, atas), behavior: "smooth" });
         }
         const r = el.getBoundingClientRect();
@@ -184,11 +185,17 @@ export function DemoTour() {
 
   if (demo > JUMLAH_LANGKAH_DEMO) {
     return (
-      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-hitam/60 p-4" role="dialog" aria-modal="true" aria-labelledby="penutup-judul">
+      <div
+        className="fixed inset-0 z-[60] flex items-center justify-center bg-hitam/60 p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="penutup-judul"
+      >
         <div className="muncul w-full max-w-2xl rounded-kartu bg-navy p-8 text-putih sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-wide text-langit">Demo selesai</p>
           <p id="penutup-judul" className="mt-3 text-2xl font-bold leading-snug sm:text-3xl">
-            DROUGHTLINK: bukan lagi di mana kekeringan terjadi, melainkan berapa lama waktu yang masih tersedia untuk bertindak.
+            DROUGHTLINK: bukan lagi di mana kekeringan terjadi, melainkan berapa lama waktu yang
+            masih tersedia untuk bertindak.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <button

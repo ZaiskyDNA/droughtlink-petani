@@ -4,7 +4,17 @@ import { desimal } from "./format";
 
 /** CSV ber-pemisah titik koma (cocok untuk Excel berbahasa Indonesia). */
 export function buatCsv(daftar: Kecamatan[]): string {
-  const kepala = ["Urutan", "Lokasi", "Komoditas", "Tipologi air", "JWB (hari)", "IPIK", "Kelas", "Keyakinan", "Catatan"];
+  const kepala = [
+    "Urutan",
+    "Lokasi",
+    "Komoditas",
+    "Tipologi air",
+    "JWB (hari)",
+    "IPIK",
+    "Kelas",
+    "Keyakinan",
+    "Catatan",
+  ];
   const baris = daftar.map((k, i) => {
     const r = hitung(k);
     return [

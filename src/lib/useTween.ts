@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 function reducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return (
+    typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 /**

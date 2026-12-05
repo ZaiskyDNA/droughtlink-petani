@@ -80,7 +80,7 @@ export default function DetailKecamatan() {
         <p className="mt-1 text-xs text-redup">Lokasi ilustratif, bukan kecamatan sungguhan.</p>
       </header>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-kartu border border-garis p-4">
           <p className="flex items-center text-sm font-medium text-redup">
             Jendela Waktu Bertindak <InfoTip label="JWB" teks={TEKS.jwb} />

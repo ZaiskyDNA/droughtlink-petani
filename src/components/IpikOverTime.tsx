@@ -33,7 +33,13 @@ export function IpikOverTime({ seri }: { seri: SeriIpik[] }) {
 
   // Label di ujung garis, digeser agar tidak bertumpuk.
   const label = data
-    .map((d) => ({ id: d.id, teks: d.label, warna: d.warna, y: y(d.titik[HARI].nilai), nilai: d.titik[HARI].nilai }))
+    .map((d) => ({
+      id: d.id,
+      teks: d.label,
+      warna: d.warna,
+      y: y(d.titik[HARI].nilai),
+      nilai: d.titik[HARI].nilai,
+    }))
     .sort((a, b) => a.y - b.y);
   for (let i = 1; i < label.length; i++) {
     if (label[i].y < label[i - 1].y + 15) label[i].y = label[i - 1].y + 15;
@@ -46,30 +52,75 @@ export function IpikOverTime({ seri }: { seri: SeriIpik[] }) {
   };
 
   const ringkas = data
-    .map((d) => `${d.label}: ${desimal(d.titik[0].nilai)} pada hari 0 menjadi ${desimal(d.titik[HARI].nilai)} pada hari 42`)
+    .map(
+      (d) =>
+        `${d.label}: ${desimal(d.titik[0].nilai)} pada hari 0 menjadi ${desimal(d.titik[HARI].nilai)} pada hari 42`,
+    )
     .join("; ");
 
   return (
     <div ref={ref} className="relative w-full min-w-0">
-      <svg width="100%" height={TINGGI} viewBox={`0 0 ${lebar} ${TINGGI}`} role="img" aria-label={`IPIK terhadap waktu tanpa intervensi. ${ringkas}`} className="block">
+      <svg
+        width="100%"
+        height={TINGGI}
+        viewBox={`0 0 ${lebar} ${TINGGI}`}
+        role="img"
+        aria-label={`IPIK terhadap waktu tanpa intervensi. ${ringkas}`}
+        className="block"
+      >
         {PITA_KELAS.map((p) => (
           <g key={p.kelas}>
-            <rect x={KIRI} y={y(p.sampai)} width={w} height={y(p.dari) - y(p.sampai)} fill={WARNA_KELAS[p.kelas].isi} opacity={0.14} />
-            <text x={KIRI + w - 6} y={y(p.sampai) + 13} textAnchor="end" fontSize={10} fill="#5A6573">
+            <rect
+              x={KIRI}
+              y={y(p.sampai)}
+              width={w}
+              height={y(p.dari) - y(p.sampai)}
+              fill={WARNA_KELAS[p.kelas].isi}
+              opacity={0.14}
+            />
+            <text
+              x={KIRI + w - 6}
+              y={y(p.sampai) + 13}
+              textAnchor="end"
+              fontSize={10}
+              fill="#5A6573"
+            >
               {p.kelas}
             </text>
           </g>
         ))}
         {[0, 0.25, 0.5, 0.75, 1].map((v) => (
           <g key={v}>
-            <line x1={KIRI} x2={KIRI + w} y1={y(v)} y2={y(v)} stroke="#C9D6E2" strokeWidth={v === 0 ? 1.5 : 0.8} />
-            <text x={KIRI - 6} y={y(v) + 4} textAnchor="end" fontSize={10.5} fill="#5A6573" className="angka">
+            <line
+              x1={KIRI}
+              x2={KIRI + w}
+              y1={y(v)}
+              y2={y(v)}
+              stroke="#C9D6E2"
+              strokeWidth={v === 0 ? 1.5 : 0.8}
+            />
+            <text
+              x={KIRI - 6}
+              y={y(v) + 4}
+              textAnchor="end"
+              fontSize={10.5}
+              fill="#5A6573"
+              className="angka"
+            >
               {v === 0 ? "0" : v === 1 ? "1" : desimal(v)}
             </text>
           </g>
         ))}
         {[0, 7, 14, 21, 28, 35, 42].map((t) => (
-          <text key={t} x={x(t)} y={ATAS + h + 16} textAnchor="middle" fontSize={10.5} fill="#5A6573" className="angka">
+          <text
+            key={t}
+            x={x(t)}
+            y={ATAS + h + 16}
+            textAnchor="middle"
+            fontSize={10.5}
+            fill="#5A6573"
+            className="angka"
+          >
             {t}
           </text>
         ))}
@@ -89,16 +140,38 @@ export function IpikOverTime({ seri }: { seri: SeriIpik[] }) {
           />
         ))}
         {label.map((l) => (
-          <text key={l.id} x={KIRI + w + 8} y={l.y + 4} fontSize={11.5} fontWeight={600} fill={l.warna}>
+          <text
+            key={l.id}
+            x={KIRI + w + 8}
+            y={l.y + 4}
+            fontSize={11.5}
+            fontWeight={600}
+            fill={l.warna}
+          >
             {l.teks} {desimal(l.nilai)}
           </text>
         ))}
 
         {hover !== null && (
           <g pointerEvents="none">
-            <line x1={x(hover)} x2={x(hover)} y1={ATAS} y2={ATAS + h} stroke="#1B365D" strokeWidth={1} />
+            <line
+              x1={x(hover)}
+              x2={x(hover)}
+              y1={ATAS}
+              y2={ATAS + h}
+              stroke="#1B365D"
+              strokeWidth={1}
+            />
             {data.map((d) => (
-              <circle key={d.id} cx={x(hover)} cy={y(d.titik[hover].nilai)} r={4} fill="#fff" stroke={d.warna} strokeWidth={2} />
+              <circle
+                key={d.id}
+                cx={x(hover)}
+                cy={y(d.titik[hover].nilai)}
+                r={4}
+                fill="#fff"
+                stroke={d.warna}
+                strokeWidth={2}
+              />
             ))}
           </g>
         )}
