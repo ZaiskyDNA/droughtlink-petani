@@ -31,7 +31,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 lg:px-8">
           <NavLink to="/" className="mr-2 flex items-center gap-2 text-navy" aria-label="DROUGHTLINK, ke beranda">
             <img src="/favicon.svg" alt="" width={28} height={28} />
-            <span className="text-lg font-bold tracking-tight">DROUGHTLINK</span>
+            <span className="text-base font-bold tracking-tight sm:text-lg">DROUGHTLINK</span>
           </NavLink>
           <nav aria-label="Navigasi utama" className="hidden md:block">
             <ul className="flex items-center gap-1">
@@ -58,7 +58,7 @@ export function Layout({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setDemo(1)}
               disabled={demo !== null}
-              className="rounded-kartu bg-biru px-4 py-2 text-sm font-semibold text-putih hover:bg-navy disabled:opacity-60"
+              className="whitespace-nowrap rounded-kartu bg-biru px-3 py-2 text-sm font-semibold text-putih hover:bg-navy disabled:opacity-60 sm:px-4"
             >
               Mode Demo
             </button>
